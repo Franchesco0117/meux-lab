@@ -13,16 +13,40 @@ datasource db {
 }
 
 model User {
-  id String @id @default(uuid())
-  name String
-  email String @unique
-  passwordHash String @map("password_hash")
-  avatarUrl String?
-  failedLoginAttempts Int @default(0) @map("failed_login_attempts")
-  lockedUntil DateTime? @map("locked_until")
-  createdAt DateTime @default(now()) @map("created_at")
-  updatedAt DateTime @updatedAt @map("updated_at")
-  termsAcceptedAt DateTime @map("terms_accepted_at")
+  id                  String    @id @default(uuid())
+  name                String
+  email               String    @unique
+  passwordHash        String    @map("password_hash")
+  avatarUrl           String?
+  failedLoginAttempts Int       @default(0) @map("failed_login_attempts")
+  lockedUntil         DateTime? @map("locked_until")
+  createdAt           DateTime  @default(now()) @map("created_at")
+  updatedAt           DateTime  @updatedAt @map("updated_at")
+  termsAcceptedAt     DateTime  @map("terms_accepted_at")
+  projects            Project[]
 
   @@map("users")
+}
+
+enum ProjectState {
+  DRAFT
+  PUBLISHED
+  FINALIZED
+
+  @@map("project_state")
+}
+
+model Project {
+  id               String       @id @default(uuid())
+  ownerId          String       @map("owner_id")
+  owner            User         @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  name             String
+  moduleType       String       @map("module_type")
+  state            ProjectState @default(DRAFT)
+  participantCount Int          @default(0) @map("participant_count")
+  createdAt        DateTime     @default(now()) @map("created_at")
+  updatedAt        DateTime     @map("updated_at")
+
+  @@index([ownerId, updatedAt(sort: Desc)])
+  @@map("projects")
 }
