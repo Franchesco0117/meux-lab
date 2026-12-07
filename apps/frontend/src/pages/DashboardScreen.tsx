@@ -21,9 +21,9 @@ const METHOD_OPTIONS: SelectOption[] = [
 
 const STATUS_OPTIONS: SelectOption[] = [
   { value: "all", label: "Todos" },
-  { value: "active", label: "Activos" },
-  { value: "draft", label: "Borradores" },
-  { value: "finished", label: "Finalizados" },
+  { value: "edition", label: "Borradores" },
+  { value: "public", label: "Publicados" },
+  { value: "finalized", label: "Finalizados" },
 ];
 
 type ViewMode = "grid" | "list";
