@@ -29,8 +29,8 @@ model User {
 }
 
 enum ProjectState {
-  DRAFT
-  PUBLISHED
+  EDITION
+  PUBLIC
   FINALIZED
 
   @@map("project_state")
@@ -42,7 +42,7 @@ model Project {
   owner            User         @relation(fields: [ownerId], references: [id], onDelete: Cascade)
   name             String
   moduleType       String       @map("module_type")
-  state            ProjectState @default(DRAFT)
+  state            ProjectState @default(EDITION)
   participantCount Int          @default(0) @map("participant_count")
   createdAt        DateTime     @default(now()) @map("created_at")
   updatedAt        DateTime     @map("updated_at")

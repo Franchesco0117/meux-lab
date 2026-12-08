@@ -2,8 +2,8 @@ import { DomainError } from '../errors/domain.error.js';
 import { ProjectName } from './project-name.value-object.js';
 
 export const ProjectState = {
-  DRAFT: 'DRAFT',
-  PUBLISHED: 'PUBLISHED',
+  EDITION: 'EDITION',
+  PUBLIC: 'PUBLIC',
   FINALIZED: 'FINALIZED',
 } as const;
 
@@ -16,8 +16,8 @@ export class InvalidStateTransitionError extends DomainError {
 }
 
 const ALLOWED_TRANSITIONS: Record<ProjectState, readonly ProjectState[]> = {
-  DRAFT: [ProjectState.PUBLISHED],
-  PUBLISHED: [ProjectState.DRAFT, ProjectState.FINALIZED],
+  EDITION: [ProjectState.PUBLIC],
+  PUBLIC: [ProjectState.EDITION, ProjectState.FINALIZED],
   FINALIZED: [],
 };
 
@@ -45,7 +45,7 @@ export class Project {
       ownerId,
       name,
       moduleType,
-      ProjectState.DRAFT,
+      ProjectState.EDITION,
       0,
       now,
       now,
@@ -57,7 +57,7 @@ export class Project {
       return false;
     }
 
-    if (this.state === ProjectState.PUBLISHED && next === ProjectState.DRAFT) {
+    if (this.state === ProjectState.PUBLIC && next === ProjectState.EDITION) {
       return this.participantCount === 0;
     }
 

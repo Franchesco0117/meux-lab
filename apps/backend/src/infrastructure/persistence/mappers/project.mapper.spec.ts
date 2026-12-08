@@ -16,7 +16,7 @@ describe('ProjectMapper', () => {
       ownerId: 'user-200',
       name: 'Card Sorting Evaluation',
       moduleType: 'card-sorting',
-      state: 'PUBLISHED',
+      state: 'PUBLIC',
       participantCount: 3,
       createdAt: CREATED_AT,
       updatedAt: UPDATED_AT,
@@ -29,7 +29,7 @@ describe('ProjectMapper', () => {
     expect(project.ownerId).toBe('user-200');
     expect(project.name).toBeInstanceOf(ProjectName);
     expect(project.moduleType).toBe('card-sorting');
-    expect(project.state).toBe(ProjectState.PUBLISHED);
+    expect(project.state).toBe(ProjectState.PUBLIC);
     expect(project.participantCount).toBe(3);
     expect(project.createdAt).toEqual(CREATED_AT);
     expect(project.updatedAt).toEqual(UPDATED_AT);
@@ -61,7 +61,7 @@ describe('ProjectMapper', () => {
     });
   });
 
-  it.each(['DRAFT', 'PUBLISHED', 'FINALIZED'] as const)(
+  it.each(['EDITION', 'PUBLIC', 'FINALIZED'] as const)(
     'round-trips state %s without data loss',
     (state) => {
       const row: ProjectRow = {
@@ -70,7 +70,7 @@ describe('ProjectMapper', () => {
         name: 'Back and forth project',
         moduleType: 'card-sorting',
         state,
-        participantCount: state === 'DRAFT' ? 0 : 4,
+        participantCount: state === 'EDITION' ? 0 : 4,
         createdAt: CREATED_AT,
         updatedAt: UPDATED_AT,
       };
