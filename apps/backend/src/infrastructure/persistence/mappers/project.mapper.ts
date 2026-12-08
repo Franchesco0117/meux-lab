@@ -4,7 +4,7 @@ import {
   type ProjectState,
 } from '../../../domain/project/project.entity.js';
 
-export type ProjectRowState = 'DRAFT' | 'PUBLISHED' | 'FINALIZED';
+export type ProjectRowState = 'EDITION' | 'PUBLIC' | 'FINALIZED';
 
 export interface ProjectRow {
   id: string;

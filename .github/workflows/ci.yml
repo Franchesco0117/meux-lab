@@ -61,3 +61,33 @@ jobs:
       - run: npm run lint:frontend
       - run: npm run test:frontend
       - run: npm run build:frontend
+
+  integration:
+    name: Integration
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: meux_test
+          POSTGRES_PASSWORD: meux_test
+          POSTGRES_DB: meux_lab_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U meux_test -d meux_lab_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://meux_test:meux_test@localhost:5432/meux_lab_test
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run db:generate
+      - run: npm run test:integration
